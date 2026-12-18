@@ -162,7 +162,7 @@ export const ScenarioComparison: React.FC<ScenarioComparisonProps> = ({
               Formule : Variation (%) = 100 × (valeur_scénario - valeur_S0) / valeur_S0
             </p>
           </div>
-          <span className="text-xs text-slate-500 font-mono">Durée : 540 min (09:00 - 18:00)</span>
+          <span className="text-xs text-slate-500 font-mono">Durée : 780 min (09:00 - 22:00)</span>
         </div>
 
         <div className="overflow-x-auto">
@@ -273,7 +273,7 @@ export const ScenarioComparison: React.FC<ScenarioComparisonProps> = ({
           <div>
             <h3 className="text-sm font-semibold text-white">Courbes comparatives des 5 scénarios au cours du temps</h3>
             <p className="text-xs text-slate-400">
-              Graphiques 1, 2 et 3 : Évolution dynamique minute par minute (09:00 à 18:00)
+              Graphiques 1, 2 et 3 : Évolution dynamique minute par minute (09:00 à 22:00)
             </p>
           </div>
 
@@ -336,10 +336,10 @@ export const ScenarioComparison: React.FC<ScenarioComparisonProps> = ({
 
           <div className="flex justify-between text-xs text-slate-400 font-mono pt-2 border-t border-slate-800/60">
             <span>09:00 (Début)</span>
-            <span>11:15</span>
-            <span>13:30</span>
-            <span>15:45</span>
-            <span>18:00 (Fin de journée)</span>
+            <span>12:15</span>
+            <span>15:30</span>
+            <span>18:45</span>
+            <span>22:00 (Fin de journée)</span>
           </div>
         </div>
       </div>
@@ -416,7 +416,7 @@ const MultiScenarioChartSVG: React.FC<{
     }
   }
 
-  const getX = (step: number) => padding.left + (step / 540) * plotW;
+  const getX = (step: number) => padding.left + (step / 780) * plotW;
   const getY = (val: number) => padding.top + plotH - (val / (maxVal || 1)) * plotH;
 
   return (

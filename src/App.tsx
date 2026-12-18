@@ -164,7 +164,7 @@ export default function App() {
       setMetricsHistory((prev) => [...prev, metric]);
       setAgents([...engineRef.current.agents]);
     } else {
-      // Finished 540 steps
+      // Finished 780 steps
       setIsSimulating(false);
       if (timerRef.current) {
         clearInterval(timerRef.current);
@@ -199,7 +199,7 @@ export default function App() {
   }, [isSimulating, simulationSpeed]);
 
   const handleStart = () => {
-    if (currentStep >= 540) return;
+    if (currentStep >= 780) return;
     setIsSimulating(true);
   };
 
@@ -377,7 +377,7 @@ export default function App() {
     }
   };
 
-  const clockTime = currentStep >= 540 ? '18:00' : latestMetric?.clockTime || '09:00';
+  const clockTime = currentStep >= 780 ? '22:00' : latestMetric?.clockTime || '09:00';
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-600 selection:text-white">

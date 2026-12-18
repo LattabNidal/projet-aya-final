@@ -256,7 +256,7 @@ export const DetailedSimulationReportModal: React.FC<DetailedSimulationReportMod
           </div>
 
           <span className="text-[11px] font-mono text-slate-400">
-            Horodatage: {metrics[metrics.length - 1]?.clockTime || '18:00'} (540 pas calculés)
+            Horodatage: {metrics[metrics.length - 1]?.clockTime || '22:00'} ({metrics.length || 780} pas calculés)
           </span>
         </div>
 
@@ -317,7 +317,7 @@ export const DetailedSimulationReportModal: React.FC<DetailedSimulationReportMod
                 <div className="flex items-center justify-between border-b border-slate-850 pb-2">
                   <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
                     <Activity className="w-4 h-4 text-emerald-400" />
-                    <span>Courbe Épidémiologique Dynamique (09:00 — 18:00)</span>
+                    <span>Courbe Épidémiologique Dynamique (09:00 — 22:00)</span>
                   </h3>
                   <div className="flex items-center gap-3 text-xs font-mono">
                     <span className="text-sky-400 font-semibold">Sains: {finalSusceptible}</span>
@@ -346,10 +346,10 @@ export const DetailedSimulationReportModal: React.FC<DetailedSimulationReportMod
                   </div>
                   <div className="flex justify-between text-[10px] font-mono text-slate-500 px-1">
                     <span>09:00 (Ouverture)</span>
-                    <span>12:00</span>
-                    <span>13:30 (Pic Affluence)</span>
-                    <span>15:30</span>
-                    <span>18:00 (Fermeture)</span>
+                    <span>12:15</span>
+                    <span>15:30 (Après-midi)</span>
+                    <span>18:45</span>
+                    <span>22:00 (Fermeture)</span>
                   </div>
                 </div>
               </div>
@@ -543,7 +543,7 @@ export const DetailedSimulationReportModal: React.FC<DetailedSimulationReportMod
                   >
                     <FileSpreadsheet className="w-6 h-6 text-sky-400 group-hover:scale-110 transition-transform" />
                     <div>
-                      <span className="text-xs font-bold text-white block">Données Brutes CSV (540 pas)</span>
+                      <span className="text-xs font-bold text-white block">Données Brutes CSV (780 pas)</span>
                       <span className="text-[11px] text-sky-300">Tableau Excel pas-à-pas avec variables climatiques</span>
                     </div>
                   </button>

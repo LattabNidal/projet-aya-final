@@ -350,9 +350,10 @@ export function getDailyPeakHourSurge(step: number): {
       activePeak: '13:00 (Midi)',
     };
   }
-  // Peak 3: 18:00 (6:00 PM, step 495 to 540) -> Evening family gatherings & collective outdoor socialization
-  if (step >= 495) {
-    const intensity = (step - 495) / 45;
+  // Peak 3: 18:00 (6:00 PM, step 495 to 585) -> Evening family gatherings & collective outdoor socialization
+  if (step >= 495 && step <= 585) {
+    const distFromPeak = Math.abs(step - 540);
+    const intensity = Math.max(0, 1.0 - distFromPeak / 45);
     return {
       flowSurge: 1.0 + 0.95 * intensity,
       activePeak: '18:00 (Soir)',

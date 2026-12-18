@@ -120,7 +120,7 @@ export async function generateScientificPdfReport(params: {
     ['Identifiant Expérience:', expId],
     ['Scénario de référence:', `${config.id} — ${config.name}`],
     ['Modèle Épidémiologique:', `${config.epidemicModel} (Population: ${config.initialPopulation} piétons)`],
-    ['Pas Temporels Simulés:', `${metrics.length || 540} pas (09:00 à 18:00, 1 pas = 1 min)`],
+    ['Pas Temporels Simulés:', `${metrics.length || 780} pas (09:00 à 22:00, 1 pas = 1 min)`],
     ['Graine PRNG (Seed):', `${config.seed} (Mulberry32 Déterministe)`],
     ['Date de Génération:', nowStr],
     ['Auteur / Opérateur:', 'UrbanResilience SimLab Engine v2.4'],
@@ -182,9 +182,9 @@ export async function generateScientificPdfReport(params: {
   const finalPct = lastMetric?.infectiousPercentage ?? result?.finalMetrics?.finalInfectiousPercentage ?? 0;
 
   const keyStatsData = [
-    ['Indicateur Analysé', 'Valeur Simulée (540 min)', 'Unité Scientifique', 'Interprétation Relative'],
+    ['Indicateur Analysé', 'Valeur Simulée (780 min)', 'Unité Scientifique', 'Interprétation Relative'],
     ['Cumul des contacts (< 2.0m)', totalContacts.toLocaleString('fr-FR'), 'rencontres', 'Paire d’agents à < 2m'],
-    ['Infectieux fin de journée', finalInfectious.toString(), 'agents infectés', 'Agents en état (I) à 18:00'],
+    ['Infectieux fin de journée', finalInfectious.toString(), 'agents infectés', 'Agents en état (I) à 22:00'],
     ['Taux d’attaque simulé', `${finalPct.toFixed(2)} %`, '% population', 'Ratio (I) / Population totale'],
     ['Température moyenne site', `${(config.climate.observations[1]?.temperatureC || 28.5).toFixed(1)} °C`, 'Celsius', 'Observation à 13:00'],
     ['Réplications validées', replicationsStats?.length ? `${replicationsStats.length} / 30` : '1 (Unitaire)', 'réplications', 'Graines Mulberry32'],

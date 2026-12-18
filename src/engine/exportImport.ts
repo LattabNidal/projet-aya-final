@@ -182,7 +182,7 @@ export function buildMultiSheetWorkbook(
   XLSX.utils.book_append_sheet(wb, ws1, 'Parametres_Hypotheses');
 
   // ----------------------------------------------------
-  // Sheet 2: Résultats temporels (540 minutes)
+  // Sheet 2: Résultats temporels (780 minutes)
   // ----------------------------------------------------
   const sheet2Headers = [
     'Scénario',
@@ -379,8 +379,8 @@ export function buildMultiSheetWorkbook(
   // ----------------------------------------------------
   const dictRows = [
     ['Variable SimLab', 'Description & Rôle', 'Unité', 'Formule / Source Documentée'],
-    ['step', 'Numéro du pas de temps simulé de 0 à 540', 'minute', 'Δt = 1 min (Pas unitaire)'],
-    ['clockTime', 'Heure réelle simulée de la journée', 'HH:MM', '09:00 à 18:00 (Durée exacte 9h = 540 min)'],
+    ['step', 'Numéro du pas de temps simulé de 0 à 780', 'minute', 'Δt = 1 min (Pas unitaire)'],
+    ['clockTime', 'Heure réelle simulée de la journée', 'HH:MM', '09:00 à 22:00 (Durée exacte 13h = 780 min)'],
     ['populationPresent', 'Effectif total d’agents résidents et visiteurs présents', 'individus', 'N_res + N_vis actifs'],
     ['susceptibleCount', 'Agents dans l’état réceptif non infecté', 'individus', 'État épidémiologique S'],
     ['infectiousCount', 'Agents dans l’état infectieux actif simulé', 'individus', 'État épidémiologique I'],
@@ -594,7 +594,7 @@ export function exportScenarioSummaryToExcel(stats: ScenarioReplicationStats[]):
     scenarioName: 'Synthèse Réplications',
     replicationIndex: 1,
     seed: 12345,
-    totalSteps: 540,
+    totalSteps: 780,
     metrics: [],
     finalMetrics: {
       totalContacts: 0,
@@ -645,7 +645,7 @@ export function buildReproducibilityJSONPayload(
       exportedAt: new Date().toISOString(),
       terrain: 'Unité de Voisinage 9 (UV9), Ville Nouvelle Ali Mendjeli, Constantine, Algérie',
       spatialDimensionsMeters: { width: 500, height: 400 },
-      timeRange: { startHour: 9, endHour: 18, totalSteps: 540, stepDurationMinutes: 1 },
+      timeRange: { startHour: 9, endHour: 22, totalSteps: 780, stepDurationMinutes: 1 },
       scientificDisclaimer: 'Modèle exploratoire — Hypothèse illustrative non calibrée sur données cliniques réelles d’infection.',
       prngEngine: 'Mulberry32 PRNG (Deterministic 32-bit state)',
     },
@@ -773,7 +773,7 @@ export function runFullBenchmarkStudy(
           },
         ],
         timeSeriesMean: {
-          minutes: [0, 540],
+          minutes: [0, 780],
           contactsMean: [0, res.finalMetrics.totalContacts],
           contactsSd: [0, 0],
           contactsSe: [0, 0],

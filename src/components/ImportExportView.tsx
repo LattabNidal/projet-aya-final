@@ -301,7 +301,7 @@ export const ImportExportView: React.FC<ImportExportViewProps> = ({
                 <li>• Ouverture binaire : <strong className="text-emerald-300">OK (Parsed)</strong></li>
                 <li>• 5 feuilles requises : <strong className="text-emerald-300">Présentes (5/5)</strong></li>
                 <li>• Feuilles : <span className="text-slate-400">{verificationReport.xlsx.sheetNames.join(', ')}</span></li>
-                <li>• Lignes Feuil. 2 (540 pas/scénario) : <strong className="text-emerald-300">{verificationReport.xlsx.totalRowsSheet2} lignes</strong></li>
+                <li>• Lignes Feuil. 2 (780 pas/scénario) : <strong className="text-emerald-300">{verificationReport.xlsx.totalRowsSheet2} lignes</strong></li>
                 <li>• Somme contacts = Cumul final : <strong className="text-emerald-300">Identique (100%)</strong></li>
               </ul>
             </div>
@@ -386,7 +386,7 @@ export const ImportExportView: React.FC<ImportExportViewProps> = ({
                 }`}
               >
                 <div className="font-semibold text-xs">5 Scénarios de référence</div>
-                <div className="text-[11px] opacity-80">1 run nominal par scénario (2 700 pas)</div>
+                <div className="text-[11px] opacity-80">1 run nominal par scénario (3 900 pas)</div>
               </button>
 
               <button
@@ -534,7 +534,7 @@ export const ImportExportView: React.FC<ImportExportViewProps> = ({
                   Séries Temporelles Scénario {currentConfig.id} (.CSV)
                 </h4>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  540 lignes de pas (09:00 à 18:00) avec variables SIR, contacts et climat.
+                  780 lignes de pas (09:00 à 22:00) avec variables SIR, contacts et climat.
                 </p>
               </div>
               <button

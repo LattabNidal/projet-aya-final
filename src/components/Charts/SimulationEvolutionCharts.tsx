@@ -6,7 +6,7 @@
  * - Nombre de personnes saines (Vert #22c55e)
  * - Nombre de personnes infectées (Rouge #ef4444)
  * - Nombre de personnes rétablies / exposées (Jaune #eab308, si SIR)
- * - Évolution au cours du temps (09:00 -> 18:00)
+ * - Évolution au cours du temps (09:00 -> 22:00)
  *
  * Graphique 2 : Dynamique des Infections
  * - Nombre de personnes infectées actives (Rouge #ef4444)
@@ -101,7 +101,7 @@ export const SimulationEvolutionCharts: React.FC<SimulationEvolutionChartsProps>
   );
 
   // Coordinates calculators
-  const getX = (step: number) => padding.left + (Math.max(0, Math.min(540, step)) / 540) * plotW;
+  const getX = (step: number) => padding.left + (Math.max(0, Math.min(780, step)) / 780) * plotW;
   const getYPop = (val: number) => padding.top + plotH - (Math.max(0, val) / maxPop) * plotH;
   const getYInfected = (val: number) => padding.top + plotH - (Math.max(0, val) / maxInfected) * plotH;
   const getYNewInfections = (val: number) => padding.top + plotH - (Math.max(0, val) / maxNewInfections) * plotH;
@@ -174,10 +174,11 @@ export const SimulationEvolutionCharts: React.FC<SimulationEvolutionChartsProps>
             <line x1={padding.left} y1={padding.top + plotH * 0.75} x2={svgWidth - padding.right} y2={padding.top + plotH * 0.75} stroke="#1e293b" strokeDasharray="3 3" />
             <line x1={padding.left} y1={padding.top + plotH} x2={svgWidth - padding.right} y2={padding.top + plotH} stroke="#334155" />
 
-            {/* Vertical Milestones lines (09h, 13h, 18h) */}
+            {/* Vertical Milestones lines (09h, 13h, 18h, 22h) */}
             <line x1={getX(0)} y1={padding.top} x2={getX(0)} y2={padding.top + plotH} stroke="#334155" strokeDasharray="2 2" />
             <line x1={getX(240)} y1={padding.top} x2={getX(240)} y2={padding.top + plotH} stroke="#334155" strokeDasharray="2 2" />
             <line x1={getX(540)} y1={padding.top} x2={getX(540)} y2={padding.top + plotH} stroke="#334155" strokeDasharray="2 2" />
+            <line x1={getX(780)} y1={padding.top} x2={getX(780)} y2={padding.top + plotH} stroke="#334155" strokeDasharray="2 2" />
 
             {/* Area Fill for Saines */}
             <path d={areaSaines} fill="url(#gradSaines)" />
@@ -228,8 +229,11 @@ export const SimulationEvolutionCharts: React.FC<SimulationEvolutionChartsProps>
             <text x={getX(240)} y={svgHeight - 10} textAnchor="middle" fill="#64748b" fontSize="9" fontFamily="monospace">
               13:00 (Midi)
             </text>
-            <text x={getX(540)} y={svgHeight - 10} textAnchor="end" fill="#64748b" fontSize="9" fontFamily="monospace">
+            <text x={getX(540)} y={svgHeight - 10} textAnchor="middle" fill="#64748b" fontSize="9" fontFamily="monospace">
               18:00
+            </text>
+            <text x={getX(780)} y={svgHeight - 10} textAnchor="end" fill="#64748b" fontSize="9" fontFamily="monospace">
+              22:00
             </text>
           </svg>
         </div>
@@ -294,6 +298,7 @@ export const SimulationEvolutionCharts: React.FC<SimulationEvolutionChartsProps>
             <line x1={getX(0)} y1={padding.top} x2={getX(0)} y2={padding.top + plotH} stroke="#334155" strokeDasharray="2 2" />
             <line x1={getX(240)} y1={padding.top} x2={getX(240)} y2={padding.top + plotH} stroke="#334155" strokeDasharray="2 2" />
             <line x1={getX(540)} y1={padding.top} x2={getX(540)} y2={padding.top + plotH} stroke="#334155" strokeDasharray="2 2" />
+            <line x1={getX(780)} y1={padding.top} x2={getX(780)} y2={padding.top + plotH} stroke="#334155" strokeDasharray="2 2" />
 
             {/* New infections impulse bars */}
             {sampledMetrics.map((m) => {
@@ -356,8 +361,11 @@ export const SimulationEvolutionCharts: React.FC<SimulationEvolutionChartsProps>
             <text x={getX(240)} y={svgHeight - 10} textAnchor="middle" fill="#64748b" fontSize="9" fontFamily="monospace">
               13:00 (Midi)
             </text>
-            <text x={getX(540)} y={svgHeight - 10} textAnchor="end" fill="#64748b" fontSize="9" fontFamily="monospace">
+            <text x={getX(540)} y={svgHeight - 10} textAnchor="middle" fill="#64748b" fontSize="9" fontFamily="monospace">
               18:00
+            </text>
+            <text x={getX(780)} y={svgHeight - 10} textAnchor="end" fill="#64748b" fontSize="9" fontFamily="monospace">
+              22:00
             </text>
           </svg>
         </div>

@@ -321,10 +321,10 @@ export class SimulationInstance {
 
   /**
    * Advance simulation by one minute (1 step).
-   * Total steps: 540 (09:00 to 18:00).
+   * Total steps: 780 (09:00 to 22:00).
    */
   step(): StepMetric | null {
-    if (this.currentStep >= 540) {
+    if (this.currentStep >= 780) {
       this.isFinished = true;
       return null;
     }
@@ -680,10 +680,10 @@ export class SimulationInstance {
   }
 
   /**
-   * Run simulation to completion (all 540 steps) synchronously.
+   * Run simulation to completion (all 780 steps) synchronously.
    */
   runToCompletion(): SimulationResult {
-    while (!this.isFinished && this.currentStep < 540) {
+    while (!this.isFinished && this.currentStep < 780) {
       this.step();
     }
     return this.getFinalResult();

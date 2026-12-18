@@ -214,9 +214,9 @@ export interface Agent {
 }
 
 export interface StepMetric {
-  step: number; // 0 to 540
-  simulatedMinutes: number; // 0 to 540
-  clockTime: string; // e.g. "09:00", "13:25"
+  step: number; // 0 to 780
+  simulatedMinutes: number; // 0 to 780
+  clockTime: string; // e.g. "09:00", "13:25", "22:00"
   populationPresent: number;
   susceptibleCount: number;
   infectiousCount: number;

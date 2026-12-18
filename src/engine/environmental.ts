@@ -20,11 +20,11 @@ export const DEFAULT_CLIMATE_PARAMS: ClimateParams = {
 };
 
 /**
- * Converts simulated step (0 to 540) to hour and minute.
- * 0 = 09:00, 540 = 18:00
+ * Converts simulated step (0 to 780) to hour and minute.
+ * 0 = 09:00, 780 = 22:00
  */
 export function stepToClockTime(step: number): { hour: number; minute: number; formatted: string } {
-  const totalMinutes = 9 * 60 + Math.max(0, Math.min(540, step));
+  const totalMinutes = 9 * 60 + Math.max(0, Math.min(780, step));
   const hour = Math.floor(totalMinutes / 60);
   const minute = totalMinutes % 60;
   const formatted = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
@@ -32,7 +32,7 @@ export function stepToClockTime(step: number): { hour: number; minute: number; f
 }
 
 /**
- * Interpolates ambient environmental conditions for a specific minute of simulation (0 to 540).
+ * Interpolates ambient environmental conditions for a specific minute of simulation (0 to 780).
  */
 export function getAmbientClimate(
   simulatedMinutes: number,

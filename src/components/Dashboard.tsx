@@ -68,7 +68,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   finalResult,
   onUpdatePopulationParams,
 }) => {
-  const isCompleted = currentStep >= 540;
+  const isCompleted = currentStep >= 780;
   const currentPop = latestMetric?.populationPresent ?? config.initialPopulation;
   const currentInfected = latestMetric?.infectiousCount ?? config.initialInfectedCount;
   const currentSusceptible = latestMetric?.susceptibleCount ?? Math.max(0, config.initialPopulation - config.initialInfectedCount);
@@ -78,7 +78,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   const currentVisitors = latestMetric?.visitorsPresent ?? 0;
   const currentContacts = latestMetric?.cumulativeContacts ?? 0;
   const instantContacts = latestMetric?.proximityContacts ?? 0;
-  const clock = isCompleted ? '18:00' : latestMetric?.clockTime ?? '09:00';
+  const clock = isCompleted ? '22:00' : latestMetric?.clockTime ?? '09:00';
   const temp = latestMetric?.temperature ?? 24.2;
   const rh = latestMetric?.relativeHumidity ?? 52;
   const wind = latestMetric?.windSpeed ?? 1.4;
@@ -171,7 +171,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             Réinitialiser
           </button>
 
-          {/* Run 540 steps instant */}
+          {/* Run 780 steps instant */}
           <button
             onClick={onRunToCompletion}
             disabled={isCompleted}
@@ -182,7 +182,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             }`}
           >
             <FastForward className="w-3.5 h-3.5" />
-            Calculer les 540 pas (Instantané)
+            Calculer les 780 pas (Instantané)
           </button>
 
           {/* Speed Selector */}
@@ -488,7 +488,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <div className="text-xl font-bold text-sky-400 font-mono">{clock}</div>
           <div className="text-xs text-slate-400 mt-1 flex items-center justify-between">
             <span>Durée :</span>
-            <span className="text-slate-300 font-mono">{currentStep} / 540 min</span>
+            <span className="text-slate-300 font-mono">{currentStep} / 780 min</span>
           </div>
         </div>
 
@@ -539,7 +539,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <div>
               <h2 className="text-sm font-semibold text-white">Évolution dynamique de la simulation</h2>
               <p className="text-xs text-slate-400">
-                Suivi minute par minute des contacts de proximité et de la propagation (09:00 à 18:00)
+                Suivi minute par minute des contacts de proximité et de la propagation (09:00 à 22:00)
               </p>
             </div>
             <div className="flex items-center gap-3 text-xs">
@@ -557,7 +557,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             {metricsHistory.length < 2 ? (
               <div className="flex-1 flex flex-col items-center justify-center text-slate-500 text-xs">
                 <BarChart2 className="w-8 h-8 text-slate-600 mb-2" />
-                <span>Cliquez sur « Démarrer » ou « Calculer les 540 pas » pour tracer la courbe temporelle.</span>
+                <span>Cliquez sur « Démarrer » ou « Calculer les 780 pas » pour tracer la courbe temporelle.</span>
               </div>
             ) : (
               <LiveTimeSeriesSVG metrics={metricsHistory} />
@@ -566,10 +566,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
             {/* X-axis time milestones */}
             <div className="flex justify-between text-xs text-slate-400 font-mono pt-2 border-t border-slate-800/60">
               <span>09:00 (Pas 0)</span>
-              <span>11:15 (Pas 135)</span>
-              <span>13:30 (Pas 270)</span>
-              <span>15:45 (Pas 405)</span>
-              <span>18:00 (Pas 540)</span>
+              <span>12:15 (Pas 195)</span>
+              <span>15:30 (Pas 390)</span>
+              <span>18:45 (Pas 585)</span>
+              <span>22:00 (Pas 780)</span>
             </div>
           </div>
 
@@ -677,7 +677,7 @@ const LiveTimeSeriesSVG: React.FC<{ metrics: StepMetric[] }> = ({ metrics }) => 
   const stride = Math.max(1, Math.floor(metrics.length / 120));
   const sampled = metrics.filter((_, idx) => idx % stride === 0 || idx === metrics.length - 1);
 
-  const getX = (step: number) => padding.left + (step / 540) * plotW;
+  const getX = (step: number) => padding.left + (step / 780) * plotW;
   const getYContacts = (val: number) => padding.top + plotH - (val / maxContacts) * plotH;
   const getYInfected = (val: number) => padding.top + plotH - (val / maxInfected) * plotH;
 

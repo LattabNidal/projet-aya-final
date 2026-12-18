@@ -394,7 +394,7 @@ export const UrbanDigitalTwinView: React.FC<UrbanDigitalTwinViewProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedObject, layout, onUpdateSpatialLayout]);
 
-  const clockTime = currentStep >= 540 ? '18:00' : stepMetric?.clockTime || '09:00';
+  const clockTime = currentStep >= 780 ? '22:00' : stepMetric?.clockTime || '09:00';
 
   return (
     <div className="space-y-4">
@@ -1180,7 +1180,7 @@ export const UrbanDigitalTwinView: React.FC<UrbanDigitalTwinViewProps> = ({
                 <span className="text-xs font-mono text-emerald-400 font-bold">{clockTime}</span>
               </div>
               <p className="text-[11px] text-slate-400">
-                Pas temporel {currentStep} / 540 (1 pas = 1 min, de 09:00 à 18:00)
+                Pas temporel {currentStep} / 780 (1 pas = 1 min, de 09:00 à 22:00)
               </p>
             </div>
           </div>
@@ -1201,13 +1201,13 @@ export const UrbanDigitalTwinView: React.FC<UrbanDigitalTwinViewProps> = ({
             <div className="space-y-1">
               <div className="flex justify-between text-xs text-slate-400 font-mono">
                 <span>09:00 (Pas 0)</span>
-                <span className="text-white font-bold">{clockTime} ({currentStep}/540)</span>
-                <span>18:00 (Pas 540)</span>
+                <span className="text-white font-bold">{clockTime} ({currentStep}/780)</span>
+                <span>22:00 (Pas 780)</span>
               </div>
               <input
                 type="range"
                 min="0"
-                max="540"
+                max="780"
                 value={currentStep}
                 readOnly
                 className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500"
@@ -1228,7 +1228,7 @@ export const UrbanDigitalTwinView: React.FC<UrbanDigitalTwinViewProps> = ({
                 ) : (
                   <button
                     onClick={onStart}
-                    disabled={currentStep >= 540}
+                    disabled={currentStep >= 780}
                     className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-800 text-white font-bold rounded-lg shadow-md transition"
                   >
                     <Play className="w-4 h-4" />
@@ -1247,12 +1247,12 @@ export const UrbanDigitalTwinView: React.FC<UrbanDigitalTwinViewProps> = ({
 
                 <button
                   onClick={onRunToCompletion}
-                  disabled={currentStep >= 540}
+                  disabled={currentStep >= 780}
                   className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-800 text-white font-semibold rounded-lg shadow-md transition"
-                  title="Calculer instantanément les 540 pas (09:00 -> 18:00)"
+                  title="Calculer instantanément les 780 pas (09:00 -> 22:00)"
                 >
                   <SkipForward className="w-3.5 h-3.5" />
-                  <span>Fin de journée (540 pas)</span>
+                  <span>Fin de journée (780 pas)</span>
                 </button>
 
                 {onOpenDetailedReport && (
@@ -1720,7 +1720,7 @@ export const UrbanDigitalTwinView: React.FC<UrbanDigitalTwinViewProps> = ({
                   <span>Graphiques d'Évolution Synchronisés en Temps Réel</span>
                 </h3>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  Dynamique de la population (Sains vs Infectés) et cinétique d'infections (09:00 à 18:00)
+                  Dynamique de la population (Sains vs Infectés) et cinétique d'infections (09:00 à 22:00)
                 </p>
               </div>
               <button

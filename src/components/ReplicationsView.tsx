@@ -421,10 +421,10 @@ export const ReplicationsView: React.FC<ReplicationsViewProps> = ({
               />
               <div className="flex justify-between text-xs text-slate-400 font-mono pt-2 border-t border-slate-800/60">
                 <span>09:00 (Pas 0)</span>
-                <span>11:15 (Pas 135)</span>
-                <span>13:30 (Pas 270)</span>
-                <span>15:45 (Pas 405)</span>
-                <span>18:00 (Pas 540)</span>
+                <span>12:15 (Pas 195)</span>
+                <span>15:30 (Pas 390)</span>
+                <span>18:45 (Pas 585)</span>
+                <span>22:00 (Pas 780)</span>
               </div>
             </div>
           ) : (
@@ -513,10 +513,10 @@ export const ReplicationsView: React.FC<ReplicationsViewProps> = ({
               />
               <div className="flex justify-between text-xs text-slate-400 font-mono pt-2 border-t border-slate-800/60">
                 <span>09:00</span>
-                <span>11:15</span>
-                <span>13:30</span>
-                <span>15:45</span>
-                <span>18:00</span>
+                <span>12:15</span>
+                <span>15:30</span>
+                <span>18:45</span>
+                <span>22:00</span>
               </div>
             </div>
           ) : (
@@ -800,7 +800,7 @@ const UncertaintyBandSVG: React.FC<{
     }
   }
 
-  const getX = (min: number) => padding.left + (min / 540) * plotW;
+  const getX = (min: number) => padding.left + (min / 780) * plotW;
   const getY = (val: number) => padding.top + plotH - (Math.max(0, val) / (maxVal || 1)) * plotH;
 
   // Determine uncertainty envelope bounds

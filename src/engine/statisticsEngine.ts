@@ -150,8 +150,8 @@ export function runScenarioReplications(
   const pctStats = calculateStats(finalInfectedPctList);
   const attackStats = calculateStats(attackRatesList);
 
-  // Compute time-series average across replications (for steps 0 to 540)
-  const stepsCount = 540;
+  // Compute time-series average across replications (for steps 0 to 780)
+  const stepsCount = 780;
   const minutes: number[] = [];
   const contactsMean: number[] = [];
   const contactsSd: number[] = [];

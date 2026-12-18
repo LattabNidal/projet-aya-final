@@ -1,6 +1,6 @@
 /**
  * Verification Script for UrbanResilience SimLab Exports:
- * XLSX (5 planned sheets + replications), CSV (25 columns, 540 steps), JSON (full reproducibility).
+ * XLSX (5 planned sheets + replications), CSV (25 columns, 780 steps), JSON (full reproducibility).
  * Executes real simulations, verifies files can be opened and parsed,
  * and confirms that all internal totals exactly match the displayed metrics.
  */
@@ -24,7 +24,7 @@ async function runExportAudit() {
   const t0 = performance.now();
   const { results: studyResults, stats: studyStats } = runFullBenchmarkStudy(1, 42);
   const duration = (performance.now() - t0).toFixed(1);
-  console.log(`   -> 5 scénarios exécutés avec succès en ${duration} ms (5 × 540 pas = 2 700 minutes réelles).`);
+  console.log(`   -> 5 scénarios exécutés avec succès en ${duration} ms (5 × 780 pas = 3 900 minutes réelles).`);
 
   console.log('\n2. Audit formel via verifyExportIntegrity()...');
   const report = verifyExportIntegrity(studyResults, studyStats);

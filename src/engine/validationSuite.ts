@@ -255,8 +255,8 @@ export function runFullValidationSuite(): InvariantTestResult[] {
   }
 
   // ==========================================
-  // Test 8: Durée simulée exacte (540 pas d'une minute)
-  // Une simulation complète couvre exactement 9 heures = 540 minutes (09:00 à 18:00).
+  // Test 8: Durée simulée exacte (780 pas d'une minute)
+  // Une simulation complète couvre exactement 13 heures = 780 minutes (09:00 à 22:00).
   // ==========================================
   {
     const t0 = performance.now();
@@ -266,15 +266,15 @@ export function runFullValidationSuite(): InvariantTestResult[] {
     };
     const inst = new SimulationInstance(cfg, 1);
     const finalRes = inst.runToCompletion();
-    const passed = finalRes.totalSteps === 540;
+    const passed = finalRes.totalSteps === 780;
     results.push({
       id: 8,
-      title: 'Cohérence du cycle temporel (540 pas = 9h)',
-      hypothesis: 'Une simulation complète s’étend exactement de 09:00 à 18:00 sur 540 pas de calcul d’une minute.',
+      title: 'Cohérence du cycle temporel (780 pas = 13h)',
+      hypothesis: 'Une simulation complète s’étend exactement de 09:00 à 22:00 sur 780 pas de calcul d’une minute.',
       passed,
-      details: `Nombre total de pas enregistrés : ${finalRes.totalSteps} pas. Première minute : ${finalRes.metrics[0].clockTime} | Dernière minute : ${finalRes.metrics[539].clockTime}.`,
+      details: `Nombre total de pas enregistrés : ${finalRes.totalSteps} pas. Première minute : ${finalRes.metrics[0].clockTime} | Dernière minute : ${finalRes.metrics[779].clockTime}.`,
       executionTimeMs: Number((performance.now() - t0).toFixed(1)),
-      observedValues: { totalSteps: finalRes.totalSteps, firstTime: finalRes.metrics[0].clockTime, lastTime: finalRes.metrics[539].clockTime, passed },
+      observedValues: { totalSteps: finalRes.totalSteps, firstTime: finalRes.metrics[0].clockTime, lastTime: finalRes.metrics[779].clockTime, passed },
     });
   }
 

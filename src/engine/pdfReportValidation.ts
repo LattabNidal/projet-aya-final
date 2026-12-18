@@ -55,7 +55,7 @@ export async function runPdfAndLogoValidationSuite(): Promise<TestResultItem[]> 
   }
 
   // Test 2: Dummy metric data for PDF generation test
-  const dummyMetrics: StepMetric[] = Array.from({ length: 540 }, (_, idx) => ({
+  const dummyMetrics: StepMetric[] = Array.from({ length: 780 }, (_, idx) => ({
     step: idx,
     simulatedMinutes: idx,
     clockTime: `${Math.floor(idx / 60) + 9}:${(idx % 60).toString().padStart(2, '0')}`,
@@ -69,8 +69,8 @@ export async function runPdfAndLogoValidationSuite(): Promise<TestResultItem[]> 
     contactEpisodes: 120,
     cumulativeContacts: idx * 8,
     newInfections: idx % 60 === 0 ? 1 : 0,
-    temperature: 28.5 + (idx / 540) * 4,
-    relativeHumidity: 45 - (idx / 540) * 10,
+    temperature: 28.5 + (idx / 780) * 4,
+    relativeHumidity: 45 - (idx / 780) * 10,
     windSpeed: 2.1,
     visitorsPresent: 60,
     streetFlows: { RueA: 350, RueB: 150, RueC: 90, RueD: 220 },

@@ -81,15 +81,15 @@ export const Navigation: React.FC<NavigationProps> = ({
           <div className="flex items-center gap-2 px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700/60 font-mono">
             <span
               className={`w-2 h-2 rounded-full ${
-                isSimulating ? 'bg-emerald-400 ring-2 ring-emerald-500/30' : step >= 540 ? 'bg-sky-400' : 'bg-amber-400'
+                isSimulating ? 'bg-emerald-400 ring-2 ring-emerald-500/30' : step >= 780 ? 'bg-sky-400' : 'bg-amber-400'
               }`}
             />
             <span className="text-slate-300">
-              {isSimulating ? 'Calcul en cours' : step >= 540 ? 'Simulation terminée' : 'Prêt / Pause'}
+              {isSimulating ? 'Calcul en cours' : step >= 780 ? 'Simulation terminée' : 'Prêt / Pause'}
             </span>
             <span className="text-slate-500">|</span>
             <span className="text-slate-200 font-bold">{clockTime}</span>
-            <span className="text-slate-500 font-mono">({step}/540)</span>
+            <span className="text-slate-500 font-mono">({step}/780)</span>
           </div>
 
           {/* Quick Scenario Selector */}
